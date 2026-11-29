@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080807">
+<title>RUHANI — A Beautiful Soul</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080807;
+  --gold: #d5b477;
+  --light: #f3e6c9;
+  --muted: #938a79;
+  --line: rgba(213,180,119,.22);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--light);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: .13;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+
+a { color: inherit; text-decoration: none; }
+
+.gold { color: var(--gold); }
+
+header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 5;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  letter-spacing: 7px;
+  color: var(--gold);
+}
+
+.header-right {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 20px 70px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(148,105,39,.13), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(213,180,119,.06), transparent 50%);
+}
+
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(213,180,119,.09);
+  border-radius: 50%;
+  animation: rotate 35s linear infinite;
+}
+
+.hero::after {
+  width: 440px;
+  height: 440px;
+  border-style: dashed;
+  animation-direction: reverse;
+  opacity: .5;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 35px;
+  animation: rise 1s .2s both;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(75px, 18vw, 170px);
+  font-weight: 300;
+  line-height: .85;
+  letter-spacing: .025em;
+  background: linear-gradient(120deg,#987341,#f6e5b9,#bd9858,#fff0ca,#94703c);
+  background-size: 250% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 7s linear infinite, rise 1.2s .3s both;
+}
+
+@keyframes shine {
+  to { background-position: 250% center; }
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px,4vw,29px);
+  font-style: italic;
+  letter-spacing: 2px;
+  color: #c7b48d;
+  margin-top: 30px;
+  animation: rise 1s .6s both;
+}
+
+.hero-desc {
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 20px;
+  animation: rise 1s .8s both;
+}
+
+.scroll {
+  margin-top: 75px;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  animation: rise 1s 1s both;
+}
+
+.scroll span {
+  display: block;
+  margin-top: 15px;
+  font-size: 19px;
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(8px); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+section { padding: 120px 8%; }
+
+.section-label {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.intro {
+  text-align: center;
+  background: linear-gradient(180deg,#0b0a08,#0e0c09,#080807);
+}
+
+.intro h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px,8vw,82px);
+  font-weight: 300;
+  line-height: 1.08;
+}
+
+.intro h2 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.intro p {
+  max-width: 570px;
+  margin: 35px auto 0;
+  font-size: 13px;
+  line-height: 2.3;
+  color: var(--muted);
+}
+
+.divider {
+  width: 65px;
+  height: 1px;
+  background: var(--gold);
+  margin: 35px auto;
+}
+
+.story {
+  background: #0b0a08;
+  text-align: center;
+}
+
+.story-card {
+  max-width: 800px;
+  margin: auto;
+  padding: 65px 35px;
+  border: 1px solid var(--line);
+  position: relative;
+  background: linear-gradient(145deg,rgba(213,180,119,.055),transparent);
+}
+
+.story-card::before {
+  content: "“";
+  position: absolute;
+  top: -55px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px;
+  color: var(--gold);
+}
+
+.story-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(35px,7vw,65px);
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.story-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 2.3;
+  margin-top: 28px;
+}
+
+.marquee {
+  padding: 30px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  background: #0b0a08;
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: marquee 25s linear infinite;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  letter-spacing: 6px;
+  color: var(--gold);
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+.qualities {
+  text-align: center;
+  background: radial-gradient(ellipse at center,rgba(151,109,44,.09),transparent 70%);
+}
+
+.qualities h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-weight: 300;
+  font-size: clamp(40px,8vw,75px);
+}
+
+.quality-grid {
+  max-width: 850px;
+  margin: 65px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.quality {
+  padding: 35px 12px;
+  border: 1px solid var(--line);
+  transition: .4s;
+}
+
+.quality:hover {
+  background: rgba(213,180,119,.09);
+  transform: translateY(-8px);
+  border-color: var(--gold);
+}
+
+.quality .symbol {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 35px;
+  color: var(--gold);
+}
+
+.quality h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 24px;
+  font-weight: 400;
+  margin-top: 12px;
+}
+
+.quality p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+.message {
+  text-align: center;
+  padding-top: 140px;
+  padding-bottom: 140px;
+  background: #0b0a08;
+}
+
+.message h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(43px,9vw,88px);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.message h2 span { color: var(--gold); }
+
+.message-intro {
+  margin: 30px auto;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+.reveal-btn {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 18px 35px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .4s;
+}
+
+.reveal-btn:hover {
+  background: var(--gold);
+  color: #080807;
+  box-shadow: 0 0 35px rgba(213,180,119,.2);
+}
+
+.hidden-message {
+  max-width: 600px;
+  margin: 45px auto 0;
+  padding: 35px 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .8s;
+  display: none;
+}
+
+.hidden-message.show {
+  display: block;
+  animation: reveal .9s forwards;
+}
+
+@keyframes reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden-message h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.hidden-message p {
+  color: #b8ad99;
+  font-size: 13px;
+  line-height: 2.3;
+  margin-top: 20px;
+}
+
+.signature {
+  padding: 110px 20px;
+  text-align: center;
+  background: radial-gradient(ellipse at center,rgba(213,180,119,.1),transparent 70%);
+}
+
+.signature .small {
+  color: var(--muted);
+  letter-spacing: 4px;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.signature h2 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(43px,10vw,90px);
+  font-weight: 300;
+  color: var(--gold);
+  margin-top: 20px;
+}
+
+.signature p {
+  color: var(--muted);
+  font-family: 'Cormorant Garamond',serif;
+  font-style: italic;
+  font-size: 20px;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid var(--line);
+  color: #716959;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.particle {
+  position: fixed;
+  bottom: -10px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 0;
+  animation: drift linear infinite;
+  box-shadow: 0 0 8px var(--gold);
+}
+
+@keyframes drift {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: .7; }
+  85% { opacity: .5; }
+  100% { transform: translateY(-110vh) translateX(35px); opacity: 0; }
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .9s, transform .9s;
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:600px) {
+  header { padding: 0 6%; height: 65px; }
+  .logo { font-size: 20px; letter-spacing: 5px; }
+  .header-right { font-size: 8px; letter-spacing: 1.5px; }
+  section { padding: 90px 7%; }
+  .hero::before { width: 260px; height: 260px; }
+  .hero::after { width: 340px; height: 340px; }
+  .quality-grid { grid-template-columns: 1fr; max-width: 310px; }
+  .quality { padding: 28px 15px; }
+  .story-card { padding: 55px 22px; }
+  .marquee-track { font-size: 26px; }
+  .signature { padding: 90px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AURA.</div>
+  <div class="header-right">A tribute to a beautiful soul</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">✦ A name beyond ordinary ✦</div>
+    <h1>RUHANI</h1>
+    <div class="hero-sub">Not just a name, an entire feeling.</div>
+    <div class="hero-desc">
+      कुछ लोग खूबसूरत होते हैं,<br>
+      और कुछ लोग खूबसूरती का मतलब बदल देते हैं।
+    </div>
+    <div class="scroll">
+      DISCOVER HER WORLD
+      <span>↓</span>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="section-label reveal-on-scroll">01 — THE INTRODUCTION</div>
+  <h2 class="reveal-on-scroll">
+    Some names are heard.<br>
+    <em>Some are felt.</em>
+  </h2>
+  <div class="divider"></div>
+  <p class="reveal-on-scroll">
+    RUHANI...
+    एक ऐसा नाम जिसमें एक अलग ही सुकून है।
+    ना कोई दिखावा, ना कोई comparison.
+    बस अपनी एक अलग पहचान, अपना एक अलग अंदाज़।
+    Some people don't need to be extraordinary.
+    Their existence itself makes everything special.
+  </p>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    RUHANI ✦ एक खूबसूरत एहसास ✦ A SOUL LIKE NO OTHER ✦ RUHANI ✦ एक खूबसूरत एहसास ✦ A SOUL LIKE NO OTHER ✦
+  </div>
+</div>
+
+<section class="story">
+  <div class="section-label reveal-on-scroll">02 — A LITTLE THOUGHT</div>
+  <div class="story-card reveal-on-scroll">
+    <h2>
+      दुनिया में बहुत कुछ<br>
+      <span class="gold">खास होता है...</span><br>
+      पर कुछ लोग<br>
+      सबसे अलग होते हैं।
+    </h2>
+    <p>
+      And you know what makes someone special?
+      It's not perfection. It's their presence,
+      their little things, their unique way of being.
+      <br><br>
+      शायद इसी को कहते हैं — RUHANI.
+    </p>
+  </div>
+</section>
+
+<section class="qualities">
+  <div class="section-label reveal-on-scroll">03 — HER LITTLE UNIVERSE</div>
+  <h2 class="reveal-on-scroll">A Different Kind<br><span class="gold">Of Beautiful.</span></h2>
+
+  <div class="quality-grid">
+    <div class="quality reveal-on-scroll">
+      <div class="symbol">✧</div>
+      <h3>Grace</h3>
+      <p>अपनी सादगी में भी<br>एक अलग खूबसूरती।</p>
+    </div>
+
+    <div class="quality reveal-on-scroll">
+      <div class="symbol">♡</div>
+      <h3>Presence</h3>
+      <p>कुछ एहसास शब्दों के<br>मोहताज नहीं होते।</p>
+    </div>
+
+    <div class="quality reveal-on-scroll">
+      <div class="symbol">∞</div>
+      <h3>Uniqueness</h3>
+      <p>There is only one<br>RUHANI.</p>
+    </div>
+  </div>
+</section>
+
+<section class="message">
+  <div class="section-label reveal-on-scroll">04 — SOMETHING FOR YOU</div>
+  <h2 class="reveal-on-scroll">
+    A little note,<br>
+    <span>just for you.</span>
+  </h2>
+
+  <p class="message-intro reveal-on-scroll">
+    हर किसी के लिए कुछ बातें नहीं लिखी जातीं...<br>
+    कुछ बातें सिर्फ खास लोगों के लिए होती हैं।
+  </p>
+
+  <button class="reveal-btn" id="revealBtn">
+    Open your little surprise ✦
+  </button>
+
+  <div class="hidden-message" id="secret">
+    <h3>Dear Ruhani,</h3>
+    <p>
+      शायद मैं हर बार सही शब्दों में सब कुछ बयां ना कर पाऊँ,
+      लेकिन इतना ज़रूर कहना चाहूँगा कि तुम्हारी अपनी एक
+      अलग जगह है।
+
+      <br><br>
+
+      तुम जैसी हो, वैसी ही खूबसूरत हो।
+      कभी खुद को किसी से compare मत करना,
+      क्योंकि कुछ चीज़ों की कोई दूसरी copy नहीं होती।
+
+      <br><br>
+
+      हमेशा मुस्कुराते रहना...
+      क्योंकि तुम्हारी खुशी भी एक खूबसूरत एहसास है।
+
+      <br><br>
+
+      Stay rare. Stay real. Stay RUHANI.
+    </p>
+  </div>
+</section>
+
+<section class="signature">
+  <div class="small">With a little admiration & lots of respect</div>
+  <h2>Your Aryan</h2>
+  <p>For someone truly special. ♡</p>
+</section>
+
+</main>
+
+<footer>
+  CRAFTED WITH FEELINGS ✦ RUHANI ✦ 2026
+</footer>
+
+<script>
+// Floating golden particles
+function createParticle() {
+  const particle = document.createElement('div');
+  particle.className = 'particle';
+
+  particle.style.left = Math.random() * 100 + 'vw';
+  particle.style.animationDuration = (7 + Math.random() * 10) + 's';
+  particle.style.opacity = Math.random() * .7;
+  particle.style.width = (2 + Math.random() * 3) + 'px';
+  particle.style.height = particle.style.width;
+
+  document.body.appendChild(particle);
+
+  setTimeout(() => particle.remove(), 18000);
+}
+
+setInterval(createParticle, 500);
+
+// Scroll reveal animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+  observer.observe(el);
+});
+
+// Surprise message reveal
+const revealBtn = document.getElementById('revealBtn');
+const secret = document.getElementById('secret');
+
+revealBtn.addEventListener('click', () => {
+  const isVisible = secret.classList.contains('show');
+
+  if (!isVisible) {
+    secret.classList.add('show');
+    revealBtn.textContent = 'A little more love for you ✦';
+    setTimeout(() => {
+      secret.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 250);
+  } else {
+    secret.classList.remove('show');
+    revealBtn.textContent = 'Open your little surprise ✦';
+  }
+});
+</script>
+
+</body>
+</html>
